@@ -17,7 +17,6 @@
     <style>
       :root {
         --bg-emerald: #0f2e1f;
-        --bg-emerald-deep: #0b2217;
         --bg-sage: #e6efe7;
         --bg-sage-mid: #dce8dd;
         --surface: #f4f8f4;
@@ -82,7 +81,6 @@
         padding: 0 16px;
       }
 
-      /* Header */
       .topbar {
         position: sticky;
         top: 0;
@@ -144,14 +142,12 @@
         font-weight: 700;
         cursor: pointer;
         white-space: nowrap;
-        transition: background 0.15s;
       }
 
       .btn-cart-top:hover {
         background: var(--accent-gold-hover);
       }
 
-      /* Hero */
       .hero {
         background: var(--bg-emerald);
         color: var(--text-light);
@@ -204,7 +200,6 @@
         font-size: 0.875rem;
         font-weight: 700;
         cursor: pointer;
-        transition: background 0.15s;
       }
 
       .btn-primary-gold:hover {
@@ -221,7 +216,6 @@
         font-size: 0.875rem;
         font-weight: 600;
         cursor: pointer;
-        transition: border-color 0.15s;
       }
 
       .btn-outline-light:hover {
@@ -233,10 +227,7 @@
         overflow: hidden;
         border: 1px solid #2a5840;
         background: #143b28;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 260px;
+        aspect-ratio: 16 / 10;
       }
 
       .trust-strip {
@@ -261,7 +252,6 @@
         margin-top: 4px;
       }
 
-      /* Catalog Section */
       .section {
         padding: 52px 0;
       }
@@ -312,7 +302,6 @@
         font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
-        transition: all 0.15s;
       }
 
       .tab-btn.active {
@@ -445,14 +434,12 @@
         font-weight: 600;
         cursor: pointer;
         white-space: nowrap;
-        transition: background 0.15s;
       }
 
       .btn-emerald:hover {
         background: var(--accent-emerald-hover);
       }
 
-      /* Flavor Guide */
       .flavor-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -504,7 +491,6 @@
         color: var(--text-muted);
       }
 
-      /* Order Tracker */
       .order-card {
         background: var(--surface);
         border: 1px solid var(--border-sage);
@@ -541,7 +527,6 @@
         background: var(--accent-emerald);
       }
 
-      /* Modals & Drawers */
       .overlay {
         position: fixed;
         inset: 0;
@@ -590,7 +575,6 @@
       .drawer-foot {
         padding: 16px 20px;
         background: var(--surface-alt);
-        border-color: #d2e1d4;
       }
 
       .drawer-head {
@@ -639,7 +623,6 @@
         color: var(--text-ink);
       }
 
-      /* Footer & Mobile Bottom Nav */
       .footer {
         margin-top: auto;
         background: var(--bg-emerald);
@@ -770,7 +753,6 @@
     </header>
 
     <main>
-      <!-- Hero -->
       <section id="beranda" class="hero">
         <div class="container">
           <div class="hero-grid">
@@ -805,69 +787,12 @@
             </div>
 
             <div class="hero-visual">
-              <svg
-                viewBox="0 0 560 360"
-                style="width: 100%; height: 100%; display: block"
-                role="img"
-                aria-label="Ilustrasi durian emas di atas daun pisang hijau"
-              >
-                <defs>
-                  <linearGradient id="bgLeaf" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#174730" />
-                    <stop offset="100%" stop-color="#0C2619" />
-                  </linearGradient>
-                  <linearGradient id="podGold" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#F6CE65" />
-                    <stop offset="100%" stop-color="#D4952A" />
-                  </linearGradient>
-                </defs>
-                <rect width="560" height="360" fill="url(#bgLeaf)" />
-                <ellipse cx="280" cy="245" rx="220" ry="62" fill="#1E5D3D" />
-                <path
-                  d="M70 250 Q280 185 490 250 Q280 305 70 250Z"
-                  fill="#28734C"
-                  opacity="0.7"
-                />
-                <ellipse
-                  cx="215"
-                  cy="210"
-                  rx="78"
-                  ry="42"
-                  transform="rotate(-10 215 210)"
-                  fill="url(#podGold)"
-                />
-                <ellipse
-                  cx="325"
-                  cy="218"
-                  rx="82"
-                  ry="40"
-                  transform="rotate(8 325 218)"
-                  fill="url(#podGold)"
-                />
-                <ellipse
-                  cx="275"
-                  cy="175"
-                  rx="85"
-                  ry="44"
-                  fill="#F9D97B"
-                />
-                <path
-                  d="M205 172 Q275 152 345 172"
-                  stroke="#B87A1E"
-                  stroke-width="3"
-                  fill="none"
-                  opacity="0.45"
-                />
-                <circle
-                  cx="435"
-                  cy="115"
-                  r="58"
-                  fill="#1A5135"
-                  stroke="#5B8F6F"
-                  stroke-width="2"
-                />
-                <circle cx="435" cy="115" r="34" fill="#E8B84B" />
-              </svg>
+              <img
+                src="./src/assets/images/hero_durian_emerald_1796660377478.jpg"
+                alt="Durian Musang King segar berwarna kuning keemasan di atas daun pisang hijau"
+                style="width: 100%; height: 100%; object-fit: cover; display: block"
+                onerror="handleImgError(this, 'hero')"
+              />
             </div>
           </div>
 
@@ -892,7 +817,6 @@
         </div>
       </section>
 
-      <!-- Katalog -->
       <section id="katalog" class="section">
         <div class="container">
           <p class="section-kicker">Panen Segar Hari Ini</p>
@@ -903,7 +827,6 @@
               <button
                 type="button"
                 class="tab-btn active"
-                data-cat="semua"
                 onclick="setCategory('semua', this)"
               >
                 Semua
@@ -911,7 +834,6 @@
               <button
                 type="button"
                 class="tab-btn"
-                data-cat="kupas"
                 onclick="setCategory('kupas', this)"
               >
                 Kupas Vakum
@@ -919,7 +841,6 @@
               <button
                 type="button"
                 class="tab-btn"
-                data-cat="utuh"
                 onclick="setCategory('utuh', this)"
               >
                 Durian Utuh
@@ -927,7 +848,6 @@
               <button
                 type="button"
                 class="tab-btn"
-                data-cat="olahan"
                 onclick="setCategory('olahan', this)"
               >
                 Olahan Artisan
@@ -935,7 +855,6 @@
               <button
                 type="button"
                 class="tab-btn"
-                data-cat="paket"
                 onclick="setCategory('paket', this)"
               >
                 Paket Hampers
@@ -967,7 +886,6 @@
         </div>
       </section>
 
-      <!-- Panduan Rasa -->
       <section id="rasa" class="section section-alt">
         <div class="container flavor-grid">
           <div>
@@ -1036,7 +954,6 @@
         </div>
       </section>
 
-      <!-- Lacak Pesanan -->
       <section id="pesanan" class="section">
         <div class="container">
           <p class="section-kicker">Status Pengantaran Pelanggan</p>
@@ -1074,7 +991,6 @@
       </div>
     </footer>
 
-    <!-- Mobile Bottom Bar -->
     <nav class="mobile-nav" aria-label="Navigasi seluler">
       <button type="button" class="active" onclick="scrollToEl('beranda')">
         Beranda
@@ -1086,7 +1002,6 @@
       <button type="button" onclick="scrollToEl('pesanan')">Pesanan</button>
     </nav>
 
-    <!-- Product Detail Modal -->
     <div
       id="product-modal"
       class="overlay modal-center"
@@ -1097,7 +1012,6 @@
       <div class="modal-panel" id="modal-content"></div>
     </div>
 
-    <!-- Cart & Checkout Drawer -->
     <div
       id="cart-drawer"
       class="overlay drawer-right"
@@ -1124,7 +1038,6 @@
       </div>
     </div>
 
-    <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite">
       <span id="toast-text" style="font-size: 0.85rem; font-weight: 500"></span>
       <button
@@ -1155,6 +1068,7 @@
           harvestTag: "Panen Pagi",
           stock: 14,
           popularity: 99,
+          image: "./src/assets/images/durian_musang_king_1796660378918.jpg",
           shortNote:
             "Daging kuning kunyit tebal, lumer lembut dengan jejak pahit legit khas.",
           description:
@@ -1176,6 +1090,7 @@
           harvestTag: "Stok Terjaga",
           stock: 22,
           popularity: 95,
+          image: "./src/assets/images/durian_montong_palu_1796660378871.jpg",
           shortNote:
             "Daging sangat tebal, manis lembut merata, aroma bersahabat untuk keluarga.",
           description:
@@ -1197,6 +1112,7 @@
           harvestTag: "Terbatas",
           stock: 9,
           popularity: 92,
+          image: "./src/assets/images/durian_bawor_utuh_1796660379353.jpg",
           shortNote:
             "Buah utuh segar pilihan dengan daging jingga keemasan dan aroma kuat.",
           description:
@@ -1218,6 +1134,7 @@
           harvestTag: "Dibuat Segar",
           stock: 30,
           popularity: 96,
+          image: "./src/assets/images/durian_pancake_pandan_1796660379462.jpg",
           shortNote:
             "Kulit dadar ekstrak daun pandan asli membungkus 100% daging durian Medan.",
           description:
@@ -1239,6 +1156,7 @@
           harvestTag: "Dingin Segar",
           stock: 18,
           popularity: 89,
+          image: "./src/assets/images/durian_cendol_dessert_1796660379458.jpg",
           shortNote:
             "Cendol pandan kenyal, santan segar, gula aren organik, dan puree durian asli.",
           description:
@@ -1260,6 +1178,7 @@
           harvestTag: "Kurasi Khusus",
           stock: 10,
           popularity: 94,
+          image: "",
           shortNote:
             "Kombinasi 3 varietas pilihan dalam satu kotak dingin eksklusif siap kirim.",
           description:
@@ -1364,6 +1283,14 @@
           .replace(/"/g, "&quot;");
       }
 
+      function heroFallbackSvg() {
+        return `<svg viewBox="0 0 560 360" style="width:100%;height:100%;display:block">
+          <rect width="560" height="360" fill="#143B28"/>
+          <ellipse cx="280" cy="245" rx="220" ry="62" fill="#1E5D3D"/>
+          <ellipse cx="275" cy="180" rx="90" ry="46" fill="#F4CC64"/>
+        </svg>`;
+      }
+
       function productSvg(product) {
         if (product.category === "paket") {
           return `<svg viewBox="0 0 320 240" style="width:100%;height:100%;display:block">
@@ -1381,6 +1308,24 @@
           <ellipse cx="145" cy="122" rx="44" ry="26" fill="${product.accentColor}"/>
           <ellipse cx="182" cy="130" rx="34" ry="20" fill="#F5D376"/>
         </svg>`;
+      }
+
+      function handleImgError(imgEl, id) {
+        const wrap = imgEl.parentElement;
+        if (!wrap) return;
+        if (id === "hero") {
+          wrap.innerHTML = heroFallbackSvg();
+          return;
+        }
+        const p = PRODUCTS.find((item) => item.id === id);
+        wrap.innerHTML = p ? productSvg(p) : "";
+      }
+
+      function productMediaHtml(product) {
+        if (product.image) {
+          return `<img src="${product.image}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="handleImgError(this, '${product.id}')" />`;
+        }
+        return productSvg(product);
       }
 
       function scrollToEl(id) {
@@ -1443,7 +1388,7 @@
             (p) => `
           <article class="card">
             <button type="button" class="card-media" onclick="openModal('${p.id}')" aria-label="Detail ${escapeHtml(p.name)}">
-              ${productSvg(p)}
+              ${productMediaHtml(p)}
             </button>
             <div class="card-body">
               <p class="card-meta">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.harvestTag)} · Stok ${p.stock}</p>
@@ -1533,7 +1478,7 @@
               </div>
               <button type="button" class="btn-icon" onclick="closeModal()">✕</button>
             </div>
-            <div style="margin-top:16px;border-radius:14px;overflow:hidden;max-height:240px">${productSvg(p)}</div>
+            <div style="margin-top:16px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;max-height:280px;width:100%">${productMediaHtml(p)}</div>
             <p style="margin-top:14px;font-size:0.9rem;line-height:1.6;color:#395747">${escapeHtml(p.description)}</p>
             <p style="margin-top:18px;font-size:0.78rem;font-weight:700;color:#3c5c4a">Pilih Kemasan</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:8px">
