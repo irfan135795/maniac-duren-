@@ -1,0 +1,126 @@
+{
+  "brand": "Maniac Duren",
+  "heroImageUrl": "./duren.jpg",
+  "products": [
+    {
+      "id": "musang-king",
+      "name": "Musang King Kupas Premium",
+      "origin": "Kebun Raub & Jawa Barat",
+      "category": "kupas",
+      "categoryLabel": "Kupas Vakum",
+      "flavor": "legit-pahit",
+      "harvestTag": "Panen Pagi",
+      "stock": 14,
+      "popularity": 99,
+      "image": "./duren.jpg",
+      "shortNote": "Daging kuning kunyit tebal, lumer lembut dengan jejak pahit legit khas.",
+      "description": "Dipetik matang pohon dan dikupas di ruang berpendingin higienis. Setiap kotak vakum menjaga aroma otentik dan tekstur custard padat khas Musang King tanpa pengawet.",
+      "ripeness": ["Manis Pahit Pekat", "Manis Legit"],
+      "variants": [
+        { "id": "mk-400", "label": "Box Standar 400g", "weight": "400g bersih", "price": 245000 },
+        { "id": "mk-800", "label": "Family Box 800g", "weight": "800g bersih", "price": 465000 }
+      ],
+      "accentColor": "#EAB63E"
+    },
+    {
+      "id": "montong-palu",
+      "name": "Montong Palu Mentega",
+      "origin": "Parigi Moutong, Sulawesi",
+      "category": "kupas",
+      "categoryLabel": "Kupas Vakum",
+      "flavor": "manis-creamy",
+      "harvestTag": "Stok Terjaga",
+      "stock": 22,
+      "popularity": 95,
+      "image": "./media_1796662946699_f553c0ef.jpg",
+      "shortNote": "Daging sangat tebal, manis lembut merata, aroma bersahabat untuk keluarga.",
+      "description": "Dikenal dengan pongge besar dan biji kecil. Rasa manis bersih seperti krim mentega tanpa rasa pahit menyengat, cocok dinikmati bersama seluruh anggota keluarga.",
+      "ripeness": ["Manis Legit", "Segar Firm"],
+      "variants": [
+        { "id": "mp-500", "label": "Box 500g", "weight": "500g bersih", "price": 155000 },
+        { "id": "mp-1000", "label": "Box 1kg Hemat", "weight": "1.000g bersih", "price": 289000 }
+      ],
+      "accentColor": "#F3D37A"
+    },
+    {
+      "id": "bawor-banyumas",
+      "name": "Durian Bawor Banyumas",
+      "origin": "Kemranjen, Banyumas",
+      "category": "utuh",
+      "categoryLabel": "Durian Utuh",
+      "flavor": "legit-pahit",
+      "harvestTag": "Terbatas",
+      "stock": 9,
+      "popularity": 92,
+      "image": "./duren.jpg",
+      "shortNote": "Buah utuh segar pilihan dengan daging jingga keemasan dan aroma kuat.",
+      "description": "Persilangan unggulan Nusantara yang terkenal berbuah besar dan berdaging tebal jingga lembut. Tersedia pilihan dikirim utuh atau dibelah di tempat.",
+      "ripeness": ["Manis Pahit Pekat", "Manis Legit"],
+      "variants": [
+        { "id": "bw-utuh", "label": "Utuh 2.5 - 3kg", "weight": "1 buah utuh", "price": 265000 },
+        { "id": "bw-kupas", "label": "Kupas Siap Santap", "weight": "600g bersih", "price": 235000 }
+      ],
+      "accentColor": "#DE8E35"
+    },
+    {
+      "id": "pancake-pandan",
+      "name": "Pancake Durian Pandan Medan",
+      "origin": "Dapur Artisan Maniac Duren",
+      "category": "olahan",
+      "categoryLabel": "Olahan Artisan",
+      "flavor": "manis-creamy",
+      "harvestTag": "Dibuat Segar",
+      "stock": 30,
+      "popularity": 96,
+      "image": "./media_1796662946699_f553c0ef.jpg",
+      "shortNote": "Kulit dadar ekstrak daun pandan asli membungkus 100% daging durian Medan.",
+      "description": "Dibuat setiap pagi dengan ekstrak daun pandan wangi alami tanpa pewarna sintetis. Isi penuh daging durian Medan halus dengan krim tipis penyeimbang.",
+      "ripeness": ["Manis Legit"],
+      "variants": [
+        { "id": "pk-6", "label": "Isi 6 Pcs Mini", "weight": "6 potong", "price": 78000 },
+        { "id": "pk-12", "label": "Isi 12 Pcs Box", "weight": "12 potong", "price": 145000 }
+      ],
+      "accentColor": "#78B86A"
+    },
+    {
+      "id": "cendol-durian",
+      "name": "Es Cendol Durian Gula Aren",
+      "origin": "Racikan Dingin Harian",
+      "category": "olahan",
+      "categoryLabel": "Olahan Artisan",
+      "flavor": "ringan-segar",
+      "harvestTag": "Dingin Segar",
+      "stock": 18,
+      "popularity": 89,
+      "image": "./duren.jpg",
+      "shortNote": "Cendol pandan kenyal, santan segar, gula aren organik, dan puree durian asli.",
+      "description": "Sajian segar dingin dalam botol kaca higienis. Perpaduan manis legit gula aren asli dan gurih santan peras dengan topping daging durian tumbuk.",
+      "ripeness": ["Segar Firm", "Manis Legit"],
+      "variants": [
+        { "id": "cd-350", "label": "Jar 350ml", "weight": "1 porsi dingin", "price": 52000 },
+        { "id": "cd-3pack", "label": "Paket 3 Jar", "weight": "3 x 350ml", "price": 142000 }
+      ],
+      "accentColor": "#63A368"
+    },
+    {
+      "id": "paket-kurasi",
+      "name": "Kotak Kurasi Tiga Varietas",
+      "origin": "Racikan Kebun Pilihan",
+      "category": "paket",
+      "categoryLabel": "Paket Hampers",
+      "flavor": "legit-pahit",
+      "harvestTag": "Kurasi Khusus",
+      "stock": 10,
+      "popularity": 94,
+      "image": "",
+      "shortNote": "Kombinasi 3 varietas pilihan dalam satu kotak dingin eksklusif siap kirim.",
+      "description": "Cocok untuk pencicipan bersama atau hantaran istimewa. Berisi paduan Musang King, Montong Palu, dan Bawor dalam kemasan sekat kedap udara.",
+      "ripeness": ["Manis Legit", "Manis Pahit Pekat"],
+      "variants": [
+        { "id": "kr-900", "label": "Trio Tasting 900g", "weight": "3 x 300g sekat", "price": 385000 },
+        { "id": "kr-1500", "label": "Hampers 1.5kg", "weight": "3 x 500g + Kartu", "price": 590000 }
+      ],
+      "accentColor": "#D8A438"
+    }
+  ]
+}
