@@ -112,10 +112,13 @@
       .nav-links {
         display: none;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
       }
 
-      .nav-links a {
+      .nav-links a,
+      .nav-links button {
+        background: transparent;
+        border: none;
         color: var(--text-light-muted);
         text-decoration: none;
         font-size: 0.875rem;
@@ -123,10 +126,12 @@
         padding: 4px 0;
         border-bottom: 2px solid transparent;
         white-space: nowrap;
+        cursor: pointer;
         transition: color 0.15s, border-color 0.15s;
       }
 
-      .nav-links a:hover {
+      .nav-links a:hover,
+      .nav-links button:hover {
         color: var(--text-light);
         border-bottom-color: var(--accent-gold);
       }
@@ -440,6 +445,25 @@
         background: var(--accent-emerald-hover);
       }
 
+      .upload-btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: var(--accent-emerald);
+        color: var(--text-light);
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .upload-btn:hover {
+        background: var(--accent-emerald-hover);
+      }
+
       .flavor-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -548,8 +572,8 @@
 
       .modal-panel {
         width: 100%;
-        max-width: 780px;
-        max-height: 90vh;
+        max-width: 860px;
+        max-height: 92vh;
         overflow-y: auto;
         background: var(--surface);
         border: 1px solid var(--border-sage);
@@ -623,6 +647,20 @@
         color: var(--text-ink);
       }
 
+      .admin-box {
+        background: var(--surface-alt);
+        border: 1px solid var(--border-sage);
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: 14px;
+      }
+
+      .admin-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
       .footer {
         margin-top: auto;
         background: var(--bg-emerald);
@@ -642,14 +680,14 @@
         backdrop-filter: blur(10px);
         border-top: 1px solid var(--border-emerald);
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
       }
 
       .mobile-nav button {
         border: none;
         background: transparent;
         color: #bed5c5;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 600;
         cursor: pointer;
       }
@@ -689,6 +727,9 @@
         }
         .stage-grid {
           grid-template-columns: repeat(4, 1fr);
+        }
+        .admin-grid {
+          grid-template-columns: 1fr 1fr;
         }
         .toast {
           left: auto;
@@ -743,8 +784,8 @@
         <nav class="nav-links" aria-label="Navigasi utama">
           <a href="#katalog">Katalog</a>
           <a href="#rasa">Profil Rasa</a>
-          <a href="#cara-pesan">Cara Pesan</a>
           <a href="#pesanan">Lacak Pesanan</a>
+          <button type="button" onclick="openAdmin()">Admin</button>
         </nav>
         <button type="button" class="btn-cart-top" onclick="openCart()">
           Keranjang (<span id="top-cart-count" class="tabular">0</span>)
@@ -786,14 +827,7 @@
               </div>
             </div>
 
-            <div class="hero-visual">
-              <img
-                src="./src/assets/images/hero_durian_emerald_1796660377478.jpg"
-                alt="Durian Musang King segar berwarna kuning keemasan di atas daun pisang hijau"
-                style="width: 100%; height: 100%; object-fit: cover; display: block"
-                onerror="handleImgError(this, 'hero')"
-              />
-            </div>
+            <div class="hero-visual" id="hero-visual-box"></div>
           </div>
 
           <div class="trust-strip">
@@ -985,9 +1019,25 @@
             Operasional panen &amp; kurir dingin setiap hari 08.00 – 21.00 WIB
           </p>
         </div>
-        <p style="font-size: 0.82rem; color: #8ab09a">
-          © 2026 Maniac Duren Nusantara
-        </p>
+        <div style="display: flex; gap: 18px; align-items: center">
+          <button
+            type="button"
+            onclick="openAdmin()"
+            style="
+              background: transparent;
+              border: none;
+              color: #e8bc58;
+              font-weight: 600;
+              cursor: pointer;
+              font-size: 0.85rem;
+            "
+          >
+            Panel Admin
+          </button>
+          <p style="font-size: 0.82rem; color: #8ab09a">
+            © 2026 Maniac Duren Nusantara
+          </p>
+        </div>
       </div>
     </footer>
 
@@ -1000,8 +1050,10 @@
         Tas (<span id="mobile-cart-count" class="tabular">0</span>)
       </button>
       <button type="button" onclick="scrollToEl('pesanan')">Pesanan</button>
+      <button type="button" onclick="openAdmin()">Admin</button>
     </nav>
 
+    <!-- Product Detail Modal -->
     <div
       id="product-modal"
       class="overlay modal-center"
@@ -1012,6 +1064,18 @@
       <div class="modal-panel" id="modal-content"></div>
     </div>
 
+    <!-- Admin Modal -->
+    <div
+      id="admin-modal"
+      class="overlay modal-center"
+      role="dialog"
+      aria-modal="true"
+      onclick="if (event.target === this) closeAdmin();"
+    >
+      <div class="modal-panel" id="admin-content"></div>
+    </div>
+
+    <!-- Cart & Checkout Drawer -->
     <div
       id="cart-drawer"
       class="overlay drawer-right"
@@ -1038,6 +1102,7 @@
       </div>
     </div>
 
+    <!-- Toast -->
     <div id="toast" class="toast" role="status" aria-live="polite">
       <span id="toast-text" style="font-size: 0.85rem; font-weight: 500"></span>
       <button
@@ -1057,7 +1122,8 @@
     </div>
 
     <script>
-      const PRODUCTS = [
+      const DEFAULT_HERO_IMAGE = "./duren.jpg";
+      const DEFAULT_PRODUCTS = [
         {
           id: "musang-king",
           name: "Musang King Kupas Premium",
@@ -1068,7 +1134,7 @@
           harvestTag: "Panen Pagi",
           stock: 14,
           popularity: 99,
-          image: "./src/assets/images/durian_musang_king_1796660378918.jpg",
+          image: "./duren.jpg",
           shortNote:
             "Daging kuning kunyit tebal, lumer lembut dengan jejak pahit legit khas.",
           description:
@@ -1090,7 +1156,7 @@
           harvestTag: "Stok Terjaga",
           stock: 22,
           popularity: 95,
-          image: "./src/assets/images/durian_montong_palu_1796660378871.jpg",
+          image: "./media_1796662946699_f553c0ef.jpg",
           shortNote:
             "Daging sangat tebal, manis lembut merata, aroma bersahabat untuk keluarga.",
           description:
@@ -1112,7 +1178,7 @@
           harvestTag: "Terbatas",
           stock: 9,
           popularity: 92,
-          image: "./src/assets/images/durian_bawor_utuh_1796660379353.jpg",
+          image: "./duren.jpg",
           shortNote:
             "Buah utuh segar pilihan dengan daging jingga keemasan dan aroma kuat.",
           description:
@@ -1134,7 +1200,7 @@
           harvestTag: "Dibuat Segar",
           stock: 30,
           popularity: 96,
-          image: "./src/assets/images/durian_pancake_pandan_1796660379462.jpg",
+          image: "./media_1796662946699_f553c0ef.jpg",
           shortNote:
             "Kulit dadar ekstrak daun pandan asli membungkus 100% daging durian Medan.",
           description:
@@ -1156,7 +1222,7 @@
           harvestTag: "Dingin Segar",
           stock: 18,
           popularity: 89,
-          image: "./src/assets/images/durian_cendol_dessert_1796660379458.jpg",
+          image: "./duren.jpg",
           shortNote:
             "Cendol pandan kenyal, santan segar, gula aren organik, dan puree durian asli.",
           description:
@@ -1217,11 +1283,17 @@
         "Tiba di Rumah"
       ];
 
+      let heroImageUrl = loadStorage("maniac_duren_html_hero", DEFAULT_HERO_IMAGE);
+      let PRODUCTS = loadStorage("maniac_duren_html_products", DEFAULT_PRODUCTS);
       let currentCategory = "semua";
       let currentFlavor = "legit-pahit";
       let cartStep = "cart";
       let promoApplied = false;
       let toastTimer = null;
+
+      let adminTab = "produk";
+      let adminEditingId = PRODUCTS[0] ? PRODUCTS[0].id : "";
+      let adminStatus = "";
 
       let cart = loadStorage("maniac_duren_html_cart", []);
       let orders = loadStorage("maniac_duren_html_orders", [
@@ -1264,7 +1336,21 @@
         try {
           localStorage.setItem("maniac_duren_html_cart", JSON.stringify(cart));
           localStorage.setItem("maniac_duren_html_orders", JSON.stringify(orders));
+          localStorage.setItem("maniac_duren_html_products", JSON.stringify(PRODUCTS));
+          localStorage.setItem("maniac_duren_html_hero", JSON.stringify(heroImageUrl));
         } catch {}
+      }
+
+      function isSafeUrl(url) {
+        const val = String(url || "").trim();
+        if (!val) return true;
+        if (val.startsWith("./") || val.startsWith("/") || val.startsWith("data:image/")) return true;
+        try {
+          const u = new URL(val);
+          return u.protocol === "https:" || u.protocol === "http:";
+        } catch {
+          return false;
+        }
       }
 
       function formatRp(num) {
@@ -1305,7 +1391,7 @@
           <rect width="320" height="240" fill="#D5E4D6"/>
           <ellipse cx="160" cy="175" rx="95" ry="26" fill="#BBD0BD"/>
           <ellipse cx="160" cy="126" rx="74" ry="44" fill="#174730"/>
-          <ellipse cx="145" cy="122" rx="44" ry="26" fill="${product.accentColor}"/>
+          <ellipse cx="145" cy="122" rx="44" ry="26" fill="${product.accentColor || "#EAB63E"}"/>
           <ellipse cx="182" cy="130" rx="34" ry="20" fill="#F5D376"/>
         </svg>`;
       }
@@ -1322,10 +1408,47 @@
       }
 
       function productMediaHtml(product) {
-        if (product.image) {
-          return `<img src="${product.image}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="handleImgError(this, '${product.id}')" />`;
+        if (product.image && isSafeUrl(product.image)) {
+          return `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="handleImgError(this, '${escapeHtml(product.id)}')" />`;
         }
         return productSvg(product);
+      }
+
+      function renderHero() {
+        const box = document.getElementById("hero-visual-box");
+        if (heroImageUrl && isSafeUrl(heroImageUrl)) {
+          box.innerHTML = `<img src="${escapeHtml(heroImageUrl)}" alt="Banner Maniac Duren" style="width:100%;height:100%;object-fit:cover;display:block" onerror="handleImgError(this, 'hero')" />`;
+        } else {
+          box.innerHTML = heroFallbackSvg();
+        }
+      }
+
+      async function syncFromProductsJson(url = "./products.json", showFeedback = false) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error("File JSON tidak ditemukan (HTTP " + res.status + ")");
+          const data = await res.json();
+          if (Array.isArray(data.products) && data.products.length > 0) {
+            PRODUCTS = data.products;
+            if (data.heroImageUrl && isSafeUrl(data.heroImageUrl)) {
+              heroImageUrl = data.heroImageUrl;
+            }
+            adminEditingId = PRODUCTS[0].id;
+            renderHero();
+            renderCatalog();
+            renderFlavorBox();
+            if (showFeedback) {
+              saveStorage();
+              adminStatus = "Berhasil memuat " + PRODUCTS.length + " produk dari link JSON.";
+              renderAdmin();
+            }
+          }
+        } catch (err) {
+          if (showFeedback) {
+            adminStatus = "Gagal memuat JSON: " + (err && err.message ? err.message : "cek alamat link");
+            renderAdmin();
+          }
+        }
       }
 
       function scrollToEl(id) {
@@ -1371,7 +1494,7 @@
         list.sort((a, b) => {
           if (sort === "price-asc") return a.variants[0].price - b.variants[0].price;
           if (sort === "price-desc") return b.variants[0].price - a.variants[0].price;
-          return b.popularity - a.popularity;
+          return (b.popularity || 0) - (a.popularity || 0);
         });
 
         const grid = document.getElementById("catalog-grid");
@@ -1387,19 +1510,19 @@
           .map(
             (p) => `
           <article class="card">
-            <button type="button" class="card-media" onclick="openModal('${p.id}')" aria-label="Detail ${escapeHtml(p.name)}">
+            <button type="button" class="card-media" onclick="openModal('${escapeHtml(p.id)}')" aria-label="Detail ${escapeHtml(p.name)}">
               ${productMediaHtml(p)}
             </button>
             <div class="card-body">
               <p class="card-meta">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.harvestTag)} · Stok ${p.stock}</p>
-              <h3 class="card-title" onclick="openModal('${p.id}')">${escapeHtml(p.name)}</h3>
+              <h3 class="card-title" onclick="openModal('${escapeHtml(p.id)}')">${escapeHtml(p.name)}</h3>
               <p class="card-note">${escapeHtml(p.shortNote)}</p>
               <div class="card-footer">
                 <div>
                   <p class="price-label">Mulai ${escapeHtml(p.variants[0].weight)}</p>
                   <p class="price-value tabular">${formatRp(p.variants[0].price)}</p>
                 </div>
-                <button type="button" class="btn-emerald" onclick="quickAdd('${p.id}')">+ Tambah</button>
+                <button type="button" class="btn-emerald" onclick="quickAdd('${escapeHtml(p.id)}')">+ Tambah</button>
               </div>
             </div>
           </article>`
@@ -1422,11 +1545,259 @@
                   <p style="font-size:0.9rem;font-weight:700">${escapeHtml(m.name)}</p>
                   <p style="font-size:0.78rem;color:#4c6b5a">${escapeHtml(m.origin)} · Mulai ${formatRp(m.variants[0].price)}</p>
                 </div>
-                <button type="button" class="btn-emerald" onclick="openModal('${m.id}')">Pilih</button>
+                <button type="button" class="btn-emerald" onclick="openModal('${escapeHtml(m.id)}')">Pilih</button>
               </div>`
               )
               .join("")}
           </div>`;
+      }
+
+      function compressFileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Gagal membaca file"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Format gambar tidak didukung"));
+            img.onload = () => {
+              const max = 900;
+              let w = img.width;
+              let h = img.height;
+              if (w > max || h > max) {
+                if (w >= h) {
+                  h = Math.round((h * max) / w);
+                  w = max;
+                } else {
+                  w = Math.round((w * max) / h);
+                  h = max;
+                }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.8));
+            };
+            img.src = String(reader.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function openAdmin() {
+        adminStatus = "";
+        if (!PRODUCTS.some((p) => p.id === adminEditingId)) {
+          adminEditingId = PRODUCTS[0] ? PRODUCTS[0].id : "";
+        }
+        renderAdmin();
+        document.getElementById("admin-modal").classList.add("open");
+      }
+
+      function closeAdmin() {
+        document.getElementById("admin-modal").classList.remove("open");
+      }
+
+      async function onUploadHeroFile(input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        try {
+          heroImageUrl = await compressFileToBase64(file);
+          saveStorage();
+          renderHero();
+          adminStatus = "Banner \"" + file.name + "\" berhasil diunggah.";
+        } catch (err) {
+          adminStatus = err.message;
+        }
+        renderAdmin();
+      }
+
+      async function onUploadProductFile(productId, input) {
+        const file = input.files && input.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressFileToBase64(file);
+          PRODUCTS = PRODUCTS.map((p) =>
+            p.id === productId ? { ...p, image: dataUrl } : p
+          );
+          saveStorage();
+          renderCatalog();
+          adminStatus = "Foto \"" + file.name + "\" berhasil diunggah ke produk.";
+        } catch (err) {
+          adminStatus = err.message;
+        }
+        renderAdmin();
+      }
+
+      function addAdminProduct() {
+        const id = "produk-" + Date.now();
+        PRODUCTS.unshift({
+          id,
+          name: "Durian Pilihan Baru",
+          origin: "Kebun Nusantara",
+          category: "kupas",
+          categoryLabel: "Kupas Vakum",
+          flavor: "manis-creamy",
+          harvestTag: "Baru",
+          stock: 15,
+          popularity: 90,
+          image: DEFAULT_HERO_IMAGE,
+          shortNote: "Daging tebal manis legit siap santap.",
+          description: "Produk baru ditambahkan dari Panel Admin Maniac Duren.",
+          ripeness: ["Manis Legit", "Manis Pahit Pekat"],
+          variants: [
+            { id: id + "-v1", label: "Box 500g", weight: "500g bersih", price: 175000 }
+          ],
+          accentColor: "#EAB63E"
+        });
+        adminEditingId = id;
+        saveStorage();
+        renderCatalog();
+        renderFlavorBox();
+        adminStatus = "Produk baru ditambahkan. Silakan upload foto atau tempel link gambar.";
+        renderAdmin();
+      }
+
+      function resetAdminDefault() {
+        localStorage.removeItem("maniac_duren_html_products");
+        localStorage.removeItem("maniac_duren_html_hero");
+        heroImageUrl = DEFAULT_HERO_IMAGE;
+        PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        adminEditingId = PRODUCTS[0].id;
+        renderHero();
+        renderCatalog();
+        renderFlavorBox();
+        adminStatus = "Data produk dan gambar dikembalikan ke pengaturan awal.";
+        renderAdmin();
+      }
+
+      function getJsonExportString() {
+        return JSON.stringify(
+          {
+            brand: "Maniac Duren",
+            heroImageUrl: heroImageUrl,
+            products: PRODUCTS
+          },
+          null,
+          2
+        );
+      }
+
+      function downloadProductsJson() {
+        const blob = new Blob([getJsonExportString()], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "products.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        adminStatus = "File products.json berhasil diunduh.";
+        renderAdmin();
+      }
+
+      function renderAdmin() {
+        const active = PRODUCTS.find((p) => p.id === adminEditingId) || PRODUCTS[0];
+        const box = document.getElementById("admin-content");
+        box.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+            <div>
+              <p style="font-size:0.75rem;font-weight:700;color:#3c5c4a">Panel Kelola Konten</p>
+              <h2 class="font-display" style="font-size:1.5rem">Admin Upload Gambar &amp; JSON</h2>
+            </div>
+            <button type="button" class="btn-icon" onclick="closeAdmin()">✕</button>
+          </div>
+
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+            <div style="display:flex;gap:8px">
+              <button type="button" class="tab-btn ${adminTab === "produk" ? "active" : ""}" onclick="adminTab='produk';renderAdmin()">Upload Gambar &amp; Produk</button>
+              <button type="button" class="tab-btn ${adminTab === "json" ? "active" : ""}" onclick="adminTab='json';renderAdmin()">Link &amp; Export JSON</button>
+            </div>
+            <button type="button" class="tab-btn" onclick="resetAdminDefault()">Reset Awal</button>
+          </div>
+
+          ${adminStatus ? `<div style="margin-top:12px;padding:10px 14px;border-radius:12px;background:#e5f2e8;border:1px solid #a7ceb1;font-size:0.84rem;font-weight:600;color:#11482f">${escapeHtml(adminStatus)}</div>` : ""}
+
+          ${
+            adminTab === "produk"
+              ? `
+            <div class="admin-box">
+              <p style="font-size:0.78rem;font-weight:700;color:#3c5c4a;margin-bottom:10px">Upload / Link Gambar Banner Utama</p>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+                <div style="width:160px;height:100px;border-radius:12px;overflow:hidden;border:1px solid #c6d8c9;background:#143b28">
+                  ${heroImageUrl && isSafeUrl(heroImageUrl) ? `<img src="${escapeHtml(heroImageUrl)}" style="width:100%;height:100%;object-fit:cover" onerror="handleImgError(this,'hero')" />` : heroFallbackSvg()}
+                </div>
+                <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px">
+                  <label class="upload-btn" style="width:fit-content">
+                    <span>Upload Gambar Banner</span>
+                    <input type="file" accept="image/*" style="display:none" onchange="onUploadHeroFile(this)" />
+                  </label>
+                  <input type="text" class="input-field" style="width:100%" value="${escapeHtml(heroImageUrl)}" placeholder="https://... atau ./duren.jpg" onchange="if(isSafeUrl(this.value)){heroImageUrl=this.value;saveStorage();renderHero();}" />
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+                <select class="select-field" style="flex:1;min-width:200px" onchange="adminEditingId=this.value;renderAdmin()">
+                  ${PRODUCTS.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === active.id ? "selected" : ""}>Edit: ${escapeHtml(p.name)}</option>`).join("")}
+                </select>
+                <button type="button" class="btn-emerald" onclick="addAdminProduct()">+ Tambah Produk</button>
+              </div>
+
+              ${
+                active
+                  ? `
+                <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:12px;border-radius:12px;background:#f4f8f4;border:1px solid #c6d8c9">
+                  <div style="width:120px;height:90px;border-radius:10px;overflow:hidden;border:1px solid #c6d8c9">
+                    ${productMediaHtml(active)}
+                  </div>
+                  <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px">
+                    <label class="upload-btn" style="width:fit-content">
+                      <span>Upload Foto Produk</span>
+                      <input type="file" accept="image/*" style="display:none" onchange="onUploadProductFile('${escapeHtml(active.id)}', this)" />
+                    </label>
+                    <input type="text" class="input-field" style="width:100%" value="${escapeHtml(active.image || "")}" placeholder="Link foto https://... atau ./duren.jpg" onchange="if(isSafeUrl(this.value)){active.image=this.value;saveStorage();renderCatalog();renderAdmin();}" />
+                  </div>
+                </div>
+
+                <div class="admin-grid" style="margin-top:12px">
+                  <div>
+                    <label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px">Nama Produk</label>
+                    <input type="text" class="input-field" style="width:100%" value="${escapeHtml(active.name)}" onchange="active.name=this.value;saveStorage();renderCatalog();renderFlavorBox();renderAdmin();" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px">Harga Utama (Rp)</label>
+                    <input type="number" class="input-field tabular" style="width:100%" value="${active.variants[0].price}" onchange="active.variants[0].price=Math.max(0,Number(this.value)||0);saveStorage();renderCatalog();renderAdmin();" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px">Stok</label>
+                    <input type="number" class="input-field tabular" style="width:100%" value="${active.stock}" onchange="active.stock=Math.max(0,Number(this.value)||0);saveStorage();renderCatalog();renderAdmin();" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px">Catatan Singkat</label>
+                    <input type="text" class="input-field" style="width:100%" value="${escapeHtml(active.shortNote)}" onchange="active.shortNote=this.value;saveStorage();renderCatalog();renderAdmin();" />
+                  </div>
+                </div>`
+                  : ""
+              }
+            </div>`
+              : `
+            <div class="admin-box">
+              <p style="font-size:0.82rem;font-weight:700;margin-bottom:8px">Muat Data Produk &amp; Gambar dari Link JSON</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input id="json-link-input" type="text" class="input-field" style="flex:1;min-width:220px" value="./products.json" placeholder="https://... atau ./products.json" />
+                <button type="button" class="btn-emerald" onclick="syncFromProductsJson(document.getElementById('json-link-input').value, true)">Muat Link JSON</button>
+              </div>
+            </div>
+
+            <div class="admin-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                <p style="font-size:0.82rem;font-weight:700">Export Data JSON (untuk GitHub)</p>
+                <button type="button" class="btn-emerald" onclick="downloadProductsJson()">Unduh products.json</button>
+              </div>
+              <textarea readonly rows="9" class="textarea-field" style="width:100%;font-family:monospace;font-size:0.75rem;background:#0f2e1f;color:#d7e9dc">${escapeHtml(getJsonExportString())}</textarea>
+            </div>`
+          }
+        `;
       }
 
       function quickAdd(productId) {
@@ -1485,7 +1856,7 @@
               ${p.variants
                 .map(
                   (v) => `
-                <button type="button" class="tab-btn ${v.id === selectedVar.id ? "active" : ""}" style="text-align:left" onclick="window._pickVar('${v.id}')">
+                <button type="button" class="tab-btn ${v.id === selectedVar.id ? "active" : ""}" style="text-align:left" onclick="window._pickVar('${escapeHtml(v.id)}')">
                   <div style="font-weight:700">${escapeHtml(v.label)}</div>
                   <div style="font-size:0.75rem;opacity:0.88">${formatRp(v.price)} · ${escapeHtml(v.weight)}</div>
                 </button>`
@@ -1618,9 +1989,9 @@
                 <p style="font-size:0.78rem;color:#4c6b5a;margin-top:2px">${escapeHtml(i.variantLabel)} · ${escapeHtml(i.ripeness)}</p>
                 <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
                   <div class="qty-box">
-                    <button type="button" class="qty-btn" onclick="changeQty('${i.key}', -1)">-</button>
+                    <button type="button" class="qty-btn" onclick="changeQty('${escapeHtml(i.key)}', -1)">-</button>
                     <span class="tabular" style="padding:0 10px;font-size:0.85rem;font-weight:700">${i.quantity}</span>
-                    <button type="button" class="qty-btn" onclick="changeQty('${i.key}', 1)">+</button>
+                    <button type="button" class="qty-btn" onclick="changeQty('${escapeHtml(i.key)}', 1)">+</button>
                   </div>
                   <strong class="tabular" style="font-size:0.9rem">${formatRp(i.unitPrice * i.quantity)}</strong>
                 </div>
@@ -1738,7 +2109,7 @@
               </div>
               ${
                 o.stage < 3
-                  ? `<button type="button" class="tab-btn" onclick="advanceStage('${o.id}')">Perbarui Simulasi Kurir</button>`
+                  ? `<button type="button" class="tab-btn" onclick="advanceStage('${escapeHtml(o.id)}')">Perbarui Simulasi Kurir</button>`
                   : ""
               }
             </div>
@@ -1771,10 +2142,15 @@
         document.getElementById("toast").classList.remove("show");
       }
 
+      renderHero();
       renderCatalog();
       renderFlavorBox();
       renderOrders();
       updateCartBadges();
+
+      if (!localStorage.getItem("maniac_duren_html_products")) {
+        syncFromProductsJson("./products.json", false);
+      }
     </script>
   </body>
 </html>
